@@ -12,6 +12,8 @@ public class FP01Functional {
         printAllNumbersInListFunctional(numbers);
         System.out.println();
         printEvenNumbersInListFunctional(numbers);
+        System.out.println();
+        printSquaresOfEvenNumbersInListFunctional(numbers);
     }
 
     private static void printAllNumbersInListFunctional(List<Integer> numbers) {
@@ -26,6 +28,14 @@ public class FP01Functional {
         // What to do?
         numbers.stream()
                 .filter(number -> number % 2 == 0)  // filter - only allow even numbers
+                .forEach(System.out::println);
+    }
+
+    private static void printSquaresOfEvenNumbersInListFunctional(List<Integer> numbers) {
+
+        numbers.stream()
+                .filter(number -> number % 2 == 0)  // filter - only allow even numbers
+                .map(number -> number * number)  // mapping: x -> x * x
                 .forEach(System.out::println);
     }
 }

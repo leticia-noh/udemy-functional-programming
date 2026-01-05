@@ -12,6 +12,10 @@ package exercises;
 *
 *  4. Print courses whose name have at least 4 letters
 *
+*  5. Print the cubes of odd numbers
+*
+*  6. Print the number of characters in each course name
+*
 * */
 
 import java.util.List;
@@ -36,6 +40,14 @@ public class FP01Exercises {
 
         System.out.println("EXERCISE 4");
         printCoursesWithAtLeastFourLettersFunctional(courses);
+        System.out.println();
+
+        System.out.println("EXERCISE 5");
+        printCubesOfOddNumbersFunctional(numbers);
+        System.out.println();
+
+        System.out.println("EXERCISE 6");
+        printNumberOfCharactersFunctional(courses);
     }
 
     private static void printOddNumbersInListFunctional(List<Integer> numbers) {
@@ -59,5 +71,18 @@ public class FP01Exercises {
         courses.stream()
                 .filter(course -> course.length() >= 4)
                 .forEach(System.out::println);
+    }
+
+    private static void printCubesOfOddNumbersFunctional(List<Integer> numbers) {
+        numbers.stream()
+                .filter(number -> number % 2 != 0)
+                .map(number -> number * number * number)
+                .forEach(System.out::println);
+    }
+
+    private static void printNumberOfCharactersFunctional(List<String> courses) {
+        courses.stream()
+                .map(course -> course.length())
+                .forEach(e -> System.out.println(e + " characters"));
     }
 }
