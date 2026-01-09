@@ -16,11 +16,23 @@ package exercises;
 *
 *  6. Print the number of characters in each course name
 *
+*  7. Square every number in a list and find the sum of squares
+*
+*  8. Cube every number in a list and find the sum of cubes
+*
+*  9. Find sum of odd numbers in a list
+*
+*  10. Create a list with even numbers filtered from the numbers List
+*
+*  11. Create a list with the lengths of all course titles
+ *
+ *
 * */
 
 import java.util.List;
+import java.util.stream.Collectors;
 
-public class FP01Exercises {
+public class Exercises {
 
     public static void main(String[] args) {
         List<Integer> numbers = List.of(12, 9, 13, 4, 6, 2, 4, 12, 15);
@@ -48,6 +60,27 @@ public class FP01Exercises {
 
         System.out.println("EXERCISE 6");
         printNumberOfCharactersFunctional(courses);
+        System.out.println();
+
+        System.out.println("EXERCISE 7");
+        System.out.println(squareAndAddNumbersInListFunctional(numbers));
+        System.out.println();
+
+        System.out.println("EXERCISE 8");
+        System.out.println(cubeAndAddNumbersInListFunctional(numbers));
+        System.out.println();
+
+        System.out.println("EXERCISE 9");
+        System.out.println(addOddNumbersInListFunctional(numbers));
+        System.out.println();
+
+        System.out.println("EXERCISE 10");
+        System.out.println(createListWithEvenNumbers(numbers));
+        System.out.println();
+
+        System.out.println("EXERCISE 11");
+        System.out.println(createListWithLengths(courses));
+
     }
 
     private static void printOddNumbersInListFunctional(List<Integer> numbers) {
@@ -84,5 +117,35 @@ public class FP01Exercises {
         courses.stream()
                 .map(course -> course.length())
                 .forEach(e -> System.out.println(e + " characters"));
+    }
+
+    private static int squareAndAddNumbersInListFunctional(List<Integer> numbers) {
+        return numbers.stream()
+                .map(x -> x * x)
+                .reduce(0, Integer::sum);
+    }
+
+    private static int cubeAndAddNumbersInListFunctional(List<Integer> numbers) {
+        return numbers.stream()
+                .map(x -> x * x * x)
+                .reduce(0, Integer::sum);
+    }
+
+    private static int addOddNumbersInListFunctional(List<Integer> numbers) {
+        return numbers.stream()
+                .filter(x -> x % 2 != 0)
+                .reduce(0, Integer::sum);
+    }
+
+    private static List<Integer> createListWithEvenNumbers(List<Integer> numbers) {
+        return numbers.stream()
+                .filter(x -> x % 2 == 0)
+                .collect(Collectors.toList());
+    }
+
+    private static List<Integer> createListWithLengths(List<String> courses) {
+        return courses.stream()
+                .map(String::length)
+                .collect(Collectors.toList());
     }
 }
