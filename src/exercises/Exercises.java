@@ -25,11 +25,16 @@ package exercises;
 *  10. Create a list with even numbers filtered from the numbers List
 *
 *  11. Create a list with the lengths of all course titles
- *
- *
+*
+*  12. Find Functional Interface behind the second argument of reduce method. Create an implementation for the Functional Interface.
+*      int sum = numbers.stream().reduce(0, Integer::sum);
+*
+*
 * */
 
 import java.util.List;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class Exercises {
@@ -80,6 +85,20 @@ public class Exercises {
 
         System.out.println("EXERCISE 11");
         System.out.println(createListWithLengths(courses));
+        System.out.println();
+
+        BinaryOperator<Integer> integerSum = new BinaryOperator<Integer>() {
+            @Override
+            public Integer apply(Integer x, Integer y) {
+                return x + y;
+            }
+        };
+
+        int sum = numbers.stream().reduce(0, integerSum);
+
+        System.out.println("EXERCISE 12");
+        System.out.println(sum);
+        System.out.println();
 
     }
 
