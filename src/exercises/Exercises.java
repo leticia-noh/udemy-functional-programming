@@ -29,6 +29,8 @@ package exercises;
 *  12. Find Functional Interface behind the second argument of reduce method. Create an implementation for the Functional Interface.
 *      int sum = numbers.stream().reduce(0, Integer::sum);
 *
+*  13. Do Behavior Parameterization for the mapping logic.
+       List squaredNumbers = numbers.stream().map(x -> x * x).collect(Collectors.toList());
 *
 * */
 
@@ -100,6 +102,14 @@ public class Exercises {
         System.out.println(sum);
         System.out.println();
 
+        System.out.println("EXERCISE 13");
+        List<Integer> squaredNumbers = createListWithCalculatedNumbers(numbers, x -> x * x);
+        System.out.println(squaredNumbers);
+        List<Integer> cubedNumbers = createListWithCalculatedNumbers(numbers, x -> x * x * x);
+        System.out.println(cubedNumbers);
+        List<Integer> doubledNumbers = createListWithCalculatedNumbers(numbers, x -> 2 * x);
+        System.out.println(doubledNumbers);
+
     }
 
     private static void printOddNumbersInListFunctional(List<Integer> numbers) {
@@ -165,6 +175,12 @@ public class Exercises {
     private static List<Integer> createListWithLengths(List<String> courses) {
         return courses.stream()
                 .map(String::length)
+                .collect(Collectors.toList());
+    }
+
+    private static List<Integer> createListWithCalculatedNumbers(List<Integer> numbers, Function<Integer, Integer> function) {
+        return numbers.stream()
+                .map(function)
                 .collect(Collectors.toList());
     }
 }
