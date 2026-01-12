@@ -176,5 +176,35 @@ public class FP04CustomClass {
         System.out.println(courses.stream()
                 .filter(reviewScoreGreaterThan95Predicate)
                 .count());
+
+        System.out.println();
+
+        // GROUPING BY
+        System.out.println("Courses grouped by category:");
+        courses.stream()
+                .collect(Collectors.groupingBy(Course::getCategory))
+                .forEach((category, list) -> System.out.println(category + ": " + list));
+
+        System.out.println();
+
+        System.out.println("Number of courses grouped by category:");
+        courses.stream()
+                .collect(Collectors.groupingBy(Course::getCategory, Collectors.counting()))
+                .forEach((category, number) -> System.out.println(category + ": " + number));
+
+        System.out.println();
+
+        System.out.println("Best reviewed courses by category:");
+        courses.stream()
+                .collect(Collectors.groupingBy(Course::getCategory, Collectors.maxBy(Comparator.comparing(Course::getReviewScore))))
+                .forEach((category, number) -> System.out.println(category + ": " + number.orElse(null)));
+
+        System.out.println();
+
+        System.out.println("Course names by category:");
+        courses.stream()
+                .collect(Collectors.groupingBy(Course::getCategory,
+                        Collectors.mapping(Course::getName, Collectors.toList())))
+                .forEach((category, list) -> System.out.println(category + ": " + list));
     }
 }
