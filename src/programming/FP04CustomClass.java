@@ -153,5 +153,28 @@ public class FP04CustomClass {
         System.out.println(courses.stream()
                 .filter(reviewScoreGreaterThan95Predicate)
                 .findFirst());
+
+        System.out.println();
+
+        // SUM
+        System.out.print("Sum of students from courses with review score greater than 95: ");
+        System.out.println(courses.stream()
+                .filter(reviewScoreGreaterThan95Predicate)
+                .mapToInt(Course::getNumberOfStudents)
+                .sum());
+
+        // AVERAGE
+        System.out.print("Average of students from courses with review score greater than 95: ");
+        System.out.println(courses.stream()
+                .filter(reviewScoreGreaterThan95Predicate)
+                .mapToInt(Course::getNumberOfStudents)
+                .average()
+                .orElse(0));
+
+        // COUNT
+        System.out.print("Count of courses with review score greater than 95: ");
+        System.out.println(courses.stream()
+                .filter(reviewScoreGreaterThan95Predicate)
+                .count());
     }
 }
