@@ -2,9 +2,10 @@ package programming;
 
 import programming.classes.Course;
 
-import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class FP04CustomClass {
 
@@ -28,6 +29,9 @@ public class FP04CustomClass {
 
         final Predicate<Course> reviewScoreGreaterThan95Predicate =
                 course -> course.getReviewScore() > 95;
+
+        final Predicate<Course> reviewScoreGreaterThanOrEqualTo95Predicate =
+                course -> course.getReviewScore() >= 95;
 
         final Predicate<Course> reviewScoreLessThan90Predicate = course -> course.getReviewScore() < 90;
 
@@ -62,5 +66,92 @@ public class FP04CustomClass {
         System.out.println(courses.stream()
                 .anyMatch(reviewScoreGreaterThan95Predicate));
 
+        System.out.println();
+
+        // Comparators
+        Comparator<Course> comparingByNumberOfStudentsAsc =
+                Comparator.comparing(Course::getNumberOfStudents);
+
+        Comparator<Course> comparingByNumberOfStudentsDesc =
+                Comparator.comparing(Course::getNumberOfStudents).reversed();
+
+        Comparator<Course> comparingByNumberOfStudentsAndReviewScoreAsc =
+                Comparator.comparingInt(Course::getNumberOfStudents)
+                        .thenComparingInt(Course::getReviewScore);
+
+        Comparator<Course> comparingByNumberOfStudentsAndReviewScoreDesc =
+                Comparator.comparingInt(Course::getNumberOfStudents)
+                        .thenComparingInt(Course::getReviewScore)
+                        .reversed();
+
+        // SORTING
+        System.out.println("Sort by number of students ascending:");
+        System.out.println(courses.stream()
+                .sorted(comparingByNumberOfStudentsAsc)
+                .collect(Collectors.toList()));
+
+        System.out.println();
+
+        System.out.println("Sort by number of students descending:");
+        System.out.println(courses.stream()
+                .sorted(comparingByNumberOfStudentsDesc)
+                .collect(Collectors.toList()));
+
+        System.out.println();
+        System.out.println("Sort by number of students and review score descending:");
+        System.out.println(courses.stream()
+                .sorted(comparingByNumberOfStudentsAndReviewScoreDesc)
+                .collect(Collectors.toList()));
+
+        System.out.println();
+
+
+        // LIMIT
+        System.out.println("Sort by number of students ascending and limit 5:");
+        System.out.println(courses.stream()
+                .sorted(comparingByNumberOfStudentsAsc)
+                .limit(5)
+                .collect(Collectors.toList()));
+
+        System.out.println();
+
+        // SKIP
+        System.out.println("Sort by number of students ascending and skip 3:");
+        System.out.println(courses.stream()
+                .sorted(comparingByNumberOfStudentsAsc)
+                .skip(3)
+                .collect(Collectors.toList()));
+
+        System.out.println();
+
+        // TAKE WHILE
+        System.out.println("Print while review score is greater than or equal to 95:");
+        System.out.println(courses.stream()
+                .takeWhile(reviewScoreGreaterThanOrEqualTo95Predicate)
+                .collect(Collectors.toList()));
+
+        System.out.println();
+
+        // MAX
+        System.out.println("Max element considering number of students and review score:");
+        System.out.println(courses.stream()
+                .max(comparingByNumberOfStudentsAndReviewScoreAsc)
+                .orElse(null));
+
+        System.out.println();
+
+        System.out.println("Max element considering number of students and review score with review score less than 90:");
+        System.out.println(courses.stream()
+                .filter(reviewScoreLessThan90Predicate)
+                .max(comparingByNumberOfStudentsAndReviewScoreAsc)
+                .orElse(null));
+
+        System.out.println();
+
+        // FIND FIRST
+        System.out.println("First element with a review score greater than 95:");
+        System.out.println(courses.stream()
+                .filter(reviewScoreGreaterThan95Predicate)
+                .findFirst());
     }
 }
