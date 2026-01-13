@@ -1,7 +1,9 @@
 package programming;
 
+import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.stream.IntStream;
+import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
 public class FP05CreatingStreams {
@@ -61,6 +63,14 @@ public class FP05CreatingStreams {
         IntStream streamIterate3 = IntStream.iterate(2, e -> e * 2)
                 .limit(10);
         streamIterate3.forEach(System.out::println);
+
+        System.out.println();
+
+        // BIG INTEGER
+        System.out.print("50! = ");
+        System.out.println(LongStream.rangeClosed(1,50)
+                .mapToObj(BigInteger::valueOf)
+                .reduce(BigInteger.ONE, BigInteger::multiply));
 
 
     }
