@@ -25,10 +25,10 @@ public class FP04CustomClass {
 
         // Predicates
         final Predicate<Course> reviewScoreGreaterThan90Predicate =
-                course -> course.getReviewScore() > 90;
+                createPredicateWithCutoffReviewScore(90);
 
         final Predicate<Course> reviewScoreGreaterThan95Predicate =
-                course -> course.getReviewScore() > 95;
+                createPredicateWithCutoffReviewScore(95);
 
         final Predicate<Course> reviewScoreGreaterThanOrEqualTo95Predicate =
                 course -> course.getReviewScore() >= 95;
@@ -206,5 +206,9 @@ public class FP04CustomClass {
                 .collect(Collectors.groupingBy(Course::getCategory,
                         Collectors.mapping(Course::getName, Collectors.toList())))
                 .forEach((category, list) -> System.out.println(category + ": " + list));
+    }
+
+    private static Predicate<Course> createPredicateWithCutoffReviewScore(int cutoffReviewScore) {
+        return course -> course.getReviewScore() > cutoffReviewScore;
     }
 }
